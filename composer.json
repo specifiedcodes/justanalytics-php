@@ -1,0 +1,63 @@
+{
+    "name": "justanalyticsapp/justanalytics-php",
+    "description": "JustAnalytics PHP SDK for distributed tracing, error tracking, logging, and infrastructure metrics",
+    "type": "library",
+    "license": "MIT",
+    "version": "0.1.0",
+    "keywords": [
+        "analytics",
+        "tracing",
+        "observability",
+        "apm",
+        "justanalytics",
+        "logging",
+        "error-tracking",
+        "distributed-tracing"
+    ],
+    "authors": [
+        {
+            "name": "Velocity Digital Labs",
+            "homepage": "https://velocitydigitallabs.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-json": "*",
+        "ext-curl": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.0",
+        "guzzlehttp/guzzle": "^7.0",
+        "illuminate/support": "^10.0|^11.0",
+        "illuminate/http": "^10.0|^11.0",
+        "symfony/http-kernel": "^6.0|^7.0",
+        "symfony/dependency-injection": "^6.0|^7.0",
+        "symfony/config": "^6.0|^7.0"
+    },
+    "suggest": {
+        "guzzlehttp/guzzle": "Required for Guzzle HTTP auto-instrumentation (^7.0)",
+        "illuminate/support": "Required for Laravel integration (^10.0|^11.0)",
+        "symfony/http-kernel": "Required for Symfony integration (^6.0|^7.0)"
+    },
+    "autoload": {
+        "psr-4": {
+            "JustAnalytics\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "JustAnalytics\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "JustAnalytics\\Integrations\\Laravel\\JustAnalyticsServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}
